@@ -9,6 +9,8 @@ FileReader::FileReader(const string& filePath) {
 }
 
 void FileReader::open(const string& filePath) {
+    close();
+    this->fileName = filePath;
     inputFile.open(filePath);
     if (!inputFile.is_open()) {
         cerr << "ОШИБКА: не получилось открыть файл " << filePath << "\n";
@@ -26,6 +28,11 @@ string FileReader::next() {
     }
     return line;
 }
+
+void FileReader::reset() {
+    open(fileName);
+}
+
 
 void FileReader::close() {
     inputFile.close();

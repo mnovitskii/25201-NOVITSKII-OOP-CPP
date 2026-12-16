@@ -12,9 +12,11 @@ public:
     std::string next(); // возвращает следующую строку из файла
     bool hasNext(); // остались ли в файле непрочитанные данные
     void close(); // закрывает файл
+    void reset();
 
 private:
     std::ifstream inputFile;
+    std::string fileName;
 };
 
 #endif //OOP_CPP_FILEREADER_H
